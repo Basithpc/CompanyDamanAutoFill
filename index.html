@@ -29,7 +29,6 @@ button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weigh
 <label>Policy expiry date<input id="exp"></label>
 <label>Current policy no. (renewal, optional)<input id="policyNo"></label>
 <label>Daman customer no.<input id="customerNo"></label>
-<label style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="checkbox" id="addn"> Member addition (adds the Endorsement Form)</label>
 </div></section>
 
 <section><h2>2. Company</h2><div class="g">
@@ -170,7 +169,7 @@ $("go").onclick=async()=>{$("err").textContent="";$("out").innerHTML="";const E=
  const bad=E.filter(e=>!/^784-\d{4}-\d{7}-\d$/.test(e.eid)).map(e=>e.name);
  if(miss.length||bad.length){$("err").textContent=(miss.length?"Missing: "+miss.join(", ")+". ":"")+(bad.length?"Check Emirates ID format for: "+bad.join(", ")+".":"")+" (Generating anyway.)"}
  const g=k=>U($(k).value),T=g("type");
- const d={TYPE:T,ENR:T==="RENEWAL"?"renewed":"enrolled",company:g("company"),date:g("date"),eff:g("eff"),exp:g("exp"),policyNo:g("policyNo"),customerNo:g("customerNo"),license:g("license"),phone:g("phone"),email:$("email").value.trim().toUpperCase(),nature:g("nature"),address:g("address"),emirate:g("emirate"),city:g("city"),pobox:g("pobox"),fax:g("fax"),signatory:g("signatory"),title:g("title"),addn:$("addn").checked,count:String(E.length),count2:pad(E.length),premium:"",contact:g("signatory"),designation:g("title"),mobile:g("phone"),billing:"",street:""};
+ const d={TYPE:T,ENR:T==="RENEWAL"?"renewed":"enrolled",company:g("company"),date:g("date"),eff:g("eff"),exp:g("exp"),policyNo:g("policyNo"),customerNo:g("customerNo"),license:g("license"),phone:g("phone"),email:$("email").value.trim().toUpperCase(),nature:g("nature"),address:g("address"),emirate:g("emirate"),city:g("city"),pobox:g("pobox"),fax:g("fax"),signatory:g("signatory"),title:g("title"),addn:T==="ISSUANCE",count:String(E.length),count2:pad(E.length),premium:"",contact:g("signatory"),designation:g("title"),mobile:g("phone"),billing:"",street:""};
  try{const PL=PDFLib,r=await buildAll(PL,d,E);
   const files=[["1_Salary_Certificate_and_Member_List.pdf",r.A],["2_Letter_of_Acceptance.pdf",r.B],["3_Group_Application_Form.pdf",r.C],["4_No_VAT_Letter.pdf",r.V]];
   const all=await merge(PL,[r.A,r.B,r.C,r.V].concat(r.X?[r.X]:[]));await attach(PL,all,$("f1").files[0]);await attach(PL,all,$("f2").files[0]);if(r.X)files.splice(4,0,["5_Endorsement_Form.pdf",r.X]);files.push(["All_Documents_Combined.pdf",all]);
